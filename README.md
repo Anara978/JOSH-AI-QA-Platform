@@ -1,46 +1,57 @@
 # JOSH | AI-assisted QA platform
 
-JOSH is an independently developed, proprietary QA platform by **Anara Ashmukhanbetova**. It connects requirements, test planning, controlled execution, investigation and evidence reporting in a native macOS QA Control Center. Development and validation are ongoing.
+JOSH is a proprietary AI-assisted QA platform independently developed by **Anara Ashmukhanbetova**. It turns software requirements into reviewable tests, runs approved checks, and connects findings to the evidence behind them.
 
-## Validation highlights — December 13, 2026
+**Status:** Active development and validation. This portfolio covers the verified work recorded through **December 14, 2026**.
 
-- **747 passed, 20 skipped, zero failures or errors** in the recorded 767-test Python regression checkpoint.
-- **638 native application checks** at a separate checkpoint.
-- **81 API operations, 405 generated planning scenarios, 343 with contract assertions** in the Toolshop planning exercise.
-- **Two Calculator viewport failures reproduced**, identifying one shared defect.
-- **Two live Toolshop API cases passed**; six catalog requirements closed with three passed, three blocked and no confirmed product defects.
-- **8 saved projects, 31 execution records, 124 restored files hash-verified**, and all six Home workflow routes verified after the interface redesign.
+## Validation Highlights
 
-These are distinct checkpoints and units, not additive totals. Generated scenarios are not executed tests. No comparative time savings are claimed.
+- **747 Python tests passed, 20 skipped, zero failures or errors** in the restricted API registration regression checkpoint.
+- **638 native application checks** reported by a separate UI self-test.
+- **81 API operations analyzed**, producing **405 planning scenarios**, of which **343 included contract assertions**. These figures measure planning output.
+- **Two live API cases passed** in the controlled Toolshop pilot.
+- **One shared Calculator defect reproduced at two viewports**, with independent browser comparison and authenticated JOSH execution.
 
-## Why I built JOSH
+- **One seeded defect detected in the initial blind benchmark.** The clean control passed and two seeded cases were inconclusive. Retained evidence from a later retest confirmed a second seeded deviation. Automatic structured evidence transfer was still unsuccessful during that retest.
+- **4.03 s authenticated native run** verified that JOSH could save a failed diagnostic checkpoint and generate an investigation without a screenshot.
 
-QA work often spans requirements, contracts, test data, scripts and evidence. JOSH connects these stages to trace results to requirements, distinguish product failures from test limitations and identify unresolved scenarios.
+See the [validation results](VALIDATION_RESULTS.md) for scope, elapsed times, and limitations. The figures describe separate activities and are not combined into a single total.
 
-## Capabilities
+## What JOSH does
 
-- **Main QA Coordinator and Task Analyzer:** requirements decomposition, planning and specialist routing.
-- **Jira QA Agent:** local Jira-style intake, OpenAPI import, backlog, risks, traceable cases and report drafts.
-- **API QA Agent:** reviewed read-only API checks and response assertions.
-- **SQL QA Agent:** static SQL checks and controlled read-only SQLite validation.
-- **Python QA Agent:** static analysis and reviewed pytest execution, including Playwright browser checks.
-- **Evidence Manager and Investigation Assistant:** execution history, expected versus actual results, evidence-linked investigation, human-confirmed defects and retest linkage.
+JOSH connects requirements, test data, reviewed scripts, and results. Reviewers can follow a result back to its requirement, see which scenarios remain blocked, and decide whether a failed check supports a product defect.
 
-The redesigned Home interface provides interactive Plan, Design, Test, Automate, Track and Improve navigation. Execution remains subject to scope review and human authorization.
+The native macOS **QA Control Center** is the project workspace. The **Main QA Coordinator** and **Task Analyzer** turn requirements into candidate cases and match them to available specialist capabilities. The **Jira QA Agent** supports local, Jira-style intake, OpenAPI import into saved projects, backlog and risk assessment, traceable cases, and local report drafts.
 
-## Implementation status
+- **API QA Agent** prepares reviewed, read-only API checks for registered targets. It supports bounded assertions on HTTP responses. Contract planning can describe scenarios that the runner cannot execute.
+- **SQL QA Agent** supports static SQL checks and controlled read-only SQLite validation with explicit assertions.
+- **Python QA Agent** supports static Python analysis and execution of reviewed pytest suites in Docker. The browser profile uses Playwright and Chromium for reviewed browser tests, including viewport checks, interactions, assertions, and screenshots.
+- **Evidence Manager** retains and exposes execution history, expected and actual outcomes, screenshots, and reports. **Evidence Review and Investigation Assistant** supports evidence-linked investigation. Saved diagnostic checkpoints can trigger investigations and follow-up proposals. API, SQL, Python, and Playwright have read-only views of the same checkpoint. A human can confirm a defect and link later retest evidence.
 
-Recorded workflows validate local deterministic planning, API GET, SQLite, pytest, browser execution, cancellation and evidence retention. Native OpenAPI import, defect tracking and bounded hosted profile registration have targeted verification. Newly imported live contracts and newly registered public hosted profiles have not yet been verified live. Complex browser flows require reviewed fixtures. Jira reports are local drafts. Documented validation did not use an active external AI provider.
+The workflow is **intake → proposed cases → readiness and scope review → human authorization → execution → evidence and investigation → reporting**. A generated case is a planning artifact. Execution requires a separately prepared and reviewed input.
 
-**Technology:** Swift, AppKit, Python, SQLite, SQLGlot, pytest, Docker, Playwright, Chromium, OpenAPI and JSON.
+## Multi-Provider AI Manager
 
-## Portfolio
+JOSH defaults to local deterministic analysis. The manager also supports a local mock for synthetic planning checks and a recommendation preview for deciding whether external assistance might help. An OpenAI Responses adapter is implemented as an optional advisory path that requires separate user consent. Copilot and enterprise or local-model adapters are listed as future integrations.
+
+The recorded validation used local deterministic analysis and local synthetic tests. No external AI provider was activated or used, and provider advice does not authorize test execution.
+
+## Implementation and validation status
+
+- **Implemented and validated in recorded workflows:** deterministic requirements decomposition and routing, saved project and case traceability, controlled API GET, SQLite and pytest, offline Playwright with viewport checks, cancellation, evidence retention, and scoped Toolshop browser execution.
+- **Implemented with targeted verification:** saved OpenAPI project import and reopening, a human-confirmed defect register, and native registration of a bounded hosted visible-text profile. The registration workflow passed end to end on an isolated synthetic target. Public execution of a newly registered profile and live execution of a newly imported OpenAPI project were not verified.
+- **Verified on December 14:** screenshot-independent diagnostic checkpoints, separate execution and assertion statuses, automatic investigation from saved checkpoints, and read-only handoff across four specialist views.
+- **Current limits:** standalone specialist execution against a shared checkpoint and independent confirmation of exact root causes remain unverified. The native registration form uses a fixed landing-page visible-text check. More complex browser flows use separately reviewed fixtures. OpenAPI execution requires an exact eligible registration, and unsupported assertions remain visible as planning entries. Jira-style reports are local drafts. The documented validation used local deterministic behavior without an active external AI provider.
+- **Planned:** broader reviewed browser interactions, stronger readiness diagnostics, expanded contract assertion support, and a baseline for measuring QA effort on comparable tasks.
+
+**Technology stack:** Swift, AppKit and macOS LocalAuthentication for the native experience, Python for orchestration and specialists, SQLite and SQLGlot for SQL, pytest and unittest for testing, Docker for isolated execution, and Playwright with Chromium for browser checks. OpenAPI and JSON are used for contracts and structured evidence.
+
+## Explore the evidence
 
 - [Validation results](VALIDATION_RESULTS.md)
-- [Scientific Calculator](case-studies/SCIENTIFIC_CALCULATOR.md)
-- [Toolshop](case-studies/TOOLSHOP.md)
+- [Scientific Calculator case study](case-studies/SCIENTIFIC_CALCULATOR.md)
+- [Toolshop validation summary](VALIDATION_RESULTS.md#application-testing)
+- [Blind quality-engineering benchmark](case-studies/PROGRESSIVE_QE_BENCHMARK.md)
 - [Development history](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 - [Copyright and usage restrictions](COPYRIGHT.md)
-
-Source code and executable artifacts are private. Visual materials will be added separately.
